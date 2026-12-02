@@ -6,14 +6,17 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
 
-  <title>EA Fellowship 2027</title>
+  <title>EA Fellowship 2027 | Effective Altruism</title>
 
   <meta
     name="description"
-    content="Apply for the 2027 Introduction to Effective Altruism Fellowship. Five weeks of curated readings, small-group discussions and guided learning."
+    content="Join the Introduction to Effective Altruism Fellowship. A five-week programme of curated readings and small-group discussions, open to participants from all countries."
   >
 
   <meta name="theme-color" content="#0f2440">
+  <meta name="robots" content="index, follow">
+
+  <link rel="canonical" href="https://easomalia.org/ea-fellowship">
 
   <link rel="icon" href="/images/logo.png">
 
@@ -26,36 +29,55 @@
     rel="stylesheet"
   >
 
-  <!-- Theme initialization -->
+  <!-- Set theme before page rendering -->
   <script>
     (function () {
       try {
-        var theme = localStorage.getItem("ea-somalia-theme");
+        var saved = localStorage.getItem("ea-somalia-theme");
 
-        if (theme !== "light" && theme !== "dark") {
-          theme = window.matchMedia("(prefers-color-scheme: dark)").matches
-            ? "dark"
-            : "light";
+        if (saved === "light" || saved === "dark") {
+          document.documentElement.dataset.theme = saved;
+        } else {
+          document.documentElement.dataset.theme =
+            window.matchMedia("(prefers-color-scheme: dark)").matches
+              ? "dark"
+              : "light";
         }
-
-        document.documentElement.dataset.theme = theme;
       } catch (error) {
         document.documentElement.dataset.theme = "light";
       }
     })();
   </script>
 
-  <!-- Global CSS including fellowship styles -->
-  <link rel="stylesheet" href="/css/style.css">
+  <!-- Main shared stylesheet -->
+  <link rel="stylesheet" href="/css/style.css?v=12">
+
+  <!-- Social sharing -->
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Introduction to Effective Altruism Fellowship">
+  <meta
+    property="og:description"
+    content="Five weeks of curated readings, small-group discussions and guided learning. Participants from all countries are welcome."
+  >
+  <meta
+    property="og:image"
+    content="https://easomalia.org/images/ea-fellowship-call.webp"
+  >
+  <meta property="og:url" content="https://easomalia.org/ea-fellowship">
+
 </head>
 
 <body class="fellowship-page">
 
+  <!-- Shared navigation -->
   <div id="site-nav"></div>
 
   <main>
 
-    <!-- HERO -->
+    <!-- =====================================================
+         HERO
+         ===================================================== -->
+
     <section class="f-hero">
       <div class="f-container f-hero-grid">
 
@@ -78,9 +100,11 @@
 
             Join the EA Fellowship to explore this question through
             five weeks of curated readings, thoughtful discussions
-            and practical exercises. Learn to compare opportunities,
-            think critically about global challenges and discover
-            ways to make a meaningful difference.
+            and practical exercises.
+
+            Learn to compare opportunities, think critically about
+            global challenges and discover ways to make a meaningful
+            difference.
           </p>
 
           <div class="f-hero-actions">
@@ -111,12 +135,13 @@
 
         </div>
 
+        <!-- Hero image -->
         <div class="f-hero-visual">
 
           <img
             class="f-hero-image"
             src="/images/ea-fellowship-call.webp"
-            alt="Participants connecting during an online EA Fellowship discussion"
+            alt="Participants connecting during an online fellowship discussion"
             width="1000"
             height="436"
             loading="eager"
@@ -124,7 +149,7 @@
           >
 
           <div class="f-image-caption">
-            <span>✦</span>
+            <span aria-hidden="true">✦</span>
             Learning together. Creating positive change.
           </div>
 
@@ -134,11 +159,16 @@
     </section>
 
 
-    <!-- PROGRAMME FEATURES -->
+    <!-- =====================================================
+         PROGRAMME FEATURES
+         ===================================================== -->
+
     <section class="f-features" id="programme">
+
       <div class="f-container">
 
         <div class="f-section-heading">
+
           <span class="f-eyebrow">THE FELLOWSHIP</span>
 
           <h2>
@@ -147,15 +177,18 @@
           </h2>
 
           <p>
-            A five-week introduction to effective altruism,
-            combining independent learning with collaborative
-            discussions guided by an experienced facilitator.
+            This five-week programme involves 3–4 hours of engagement
+            each week through readings and small-group discussions
+            guided by an experienced facilitator.
           </p>
+
         </div>
 
         <div class="f-feature-grid">
 
+          <!-- Feature 1 -->
           <article class="f-feature-card">
+
             <div class="f-feature-icon">
               <svg viewBox="0 0 24 24" aria-hidden="true">
                 <rect x="3" y="4" width="18" height="17" rx="2"/>
@@ -163,11 +196,18 @@
                 <path d="m9 15 2 2 4-4"/>
               </svg>
             </div>
+
             <h3>5 weeks</h3>
-            <p>3–4 hours of engagement each week.</p>
+
+            <p>
+              3–4 hours of engagement each week.
+            </p>
+
           </article>
 
+          <!-- Feature 2 -->
           <article class="f-feature-card">
+
             <div class="f-feature-icon">
               <svg viewBox="0 0 24 24" aria-hidden="true">
                 <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/>
@@ -175,11 +215,18 @@
                 <path d="M8 7h8M8 11h8"/>
               </svg>
             </div>
+
             <h3>Weekly readings</h3>
-            <p>Curated core effective altruism material.</p>
+
+            <p>
+              Curated core effective altruism material.
+            </p>
+
           </article>
 
+          <!-- Feature 3 -->
           <article class="f-feature-card">
+
             <div class="f-feature-icon">
               <svg viewBox="0 0 24 24" aria-hidden="true">
                 <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/>
@@ -188,11 +235,18 @@
                 <path d="M16 3.13a4 4 0 0 1 0 7.75"/>
               </svg>
             </div>
+
             <h3>Small groups</h3>
-            <p>Guided discussions with an experienced facilitator.</p>
+
+            <p>
+              Guided discussions with an experienced facilitator.
+            </p>
+
           </article>
 
+          <!-- Feature 4 -->
           <article class="f-feature-card">
+
             <div class="f-feature-icon">
               <svg viewBox="0 0 24 24" aria-hidden="true">
                 <circle cx="12" cy="12" r="10"/>
@@ -200,17 +254,28 @@
                 <path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10Z"/>
               </svg>
             </div>
+
             <h3>Fully virtual facilitation</h3>
-            <p>Join from anywhere. Somali and English available.</p>
+
+            <p>
+              Join from anywhere. Somali and English available.
+            </p>
+
           </article>
 
         </div>
+
       </div>
+
     </section>
 
 
-    <!-- WHY JOIN -->
+    <!-- =====================================================
+         WHY JOIN
+         ===================================================== -->
+
     <section class="f-about">
+
       <div class="f-container f-about-grid">
 
         <div class="f-about-content">
@@ -245,18 +310,25 @@
             <h3>What will you explore?</h3>
 
             <ol>
+
               <li>
                 <span class="f-step-number">01</span>
+
                 <div>
                   <strong>Understanding effective altruism</strong>
-                  <p>Explore the principles of doing good effectively.</p>
+
+                  <p>
+                    Explore the principles of doing good effectively.
+                  </p>
                 </div>
               </li>
 
               <li>
                 <span class="f-step-number">02</span>
+
                 <div>
                   <strong>Identifying pressing problems</strong>
+
                   <p>
                     Compare global health, poverty, animal welfare,
                     AI safety and other important challenges.
@@ -266,8 +338,10 @@
 
               <li>
                 <span class="f-step-number">03</span>
+
                 <div>
                   <strong>Evaluating possible solutions</strong>
+
                   <p>
                     Explore evidence, cost-effectiveness and
                     strategic thinking.
@@ -277,37 +351,49 @@
 
               <li>
                 <span class="f-step-number">04</span>
+
                 <div>
                   <strong>Finding your next step</strong>
+
                   <p>
                     Consider how your career, giving and projects
                     could contribute to positive change.
                   </p>
                 </div>
               </li>
+
             </ol>
 
           </div>
+
         </div>
 
 
-        <!-- PROGRAMME DETAILS -->
+        <!-- Programme details -->
+
         <aside class="f-details-card">
 
           <div class="f-details-header">
+
             <span class="f-details-tag">2027 COHORT</span>
+
             <h3>Programme details</h3>
-            <p>Everything you need to know before applying.</p>
+
+            <p>
+              Everything you need to know before applying.
+            </p>
+
           </div>
 
           <dl>
+
             <div>
               <dt>Duration</dt>
               <dd>5 weeks</dd>
             </div>
 
             <div>
-              <dt>Programme dates</dt>
+              <dt>Programme period</dt>
               <dd>23 December 2026 – 8 February 2027</dd>
             </div>
 
@@ -340,6 +426,7 @@
               <dt>Organiser</dt>
               <dd>Effective Altruism Somalia</dd>
             </div>
+
           </dl>
 
           <a
@@ -354,11 +441,16 @@
         </aside>
 
       </div>
+
     </section>
 
 
-    <!-- APPLICATION CTA -->
+    <!-- =====================================================
+         APPLICATION CTA
+         ===================================================== -->
+
     <section class="f-application">
+
       <div class="f-container">
 
         <div class="f-application-card">
@@ -403,6 +495,7 @@
           </div>
 
           <div class="f-application-action">
+
             <a
               class="f-button f-button-white"
               href="https://easomaliafellowship.zite.so/"
@@ -412,30 +505,45 @@
               Start your application →
             </a>
 
-            <span>Free participation · Applications open</span>
+            <span>
+              Free participation · Applications open
+            </span>
+
           </div>
 
         </div>
+
       </div>
+
     </section>
 
 
-    <!-- RESOURCES -->
+    <!-- =====================================================
+         RESOURCES
+         ===================================================== -->
+
     <section class="f-resources" id="resources">
+
       <div class="f-container">
 
         <div class="f-section-heading">
+
           <span class="f-eyebrow">GO FURTHER</span>
 
-          <h2>Explore the ideas behind the fellowship.</h2>
+          <h2>
+            Explore the ideas behind the fellowship.
+          </h2>
 
           <p>
             Discover how evidence-based approaches are being
             used to address important problems around the world.
           </p>
+
         </div>
 
         <div class="f-resource-grid">
+
+          <!-- Effective altruism -->
 
           <a
             class="f-resource-card"
@@ -443,7 +551,9 @@
             target="_blank"
             rel="noopener noreferrer"
           >
+
             <div class="f-resource-image f-resource-contain">
+
               <img
                 src="/images/resources/what-is-ea.webp"
                 alt="Introduction to effective altruism"
@@ -451,13 +561,23 @@
                 height="592"
                 loading="lazy"
               >
+
             </div>
+
             <div class="f-resource-body">
+
               <span>Effective Altruism</span>
+
               <h3>What is effective altruism?</h3>
+
               <span class="f-resource-link">Read more →</span>
+
             </div>
+
           </a>
+
+
+          <!-- Animal welfare -->
 
           <a
             class="f-resource-card"
@@ -465,7 +585,9 @@
             target="_blank"
             rel="noopener noreferrer"
           >
+
             <div class="f-resource-image">
+
               <img
                 src="/images/resources/chickens.webp"
                 alt="A hen standing on grass"
@@ -473,13 +595,25 @@
                 height="256"
                 loading="lazy"
               >
+
             </div>
+
             <div class="f-resource-body">
+
               <span>Coefficient Giving</span>
-              <h3>How the Open Wing Alliance has helped free chickens from cages</h3>
+
+              <h3>
+                How the Open Wing Alliance has helped free chickens from cages
+              </h3>
+
               <span class="f-resource-link">Read more →</span>
+
             </div>
+
           </a>
+
+
+          <!-- AI safety -->
 
           <a
             class="f-resource-card"
@@ -487,7 +621,9 @@
             target="_blank"
             rel="noopener noreferrer"
           >
+
             <div class="f-resource-image">
+
               <img
                 src="/images/resources/forethought.webp"
                 alt="Research on advanced artificial intelligence"
@@ -495,13 +631,25 @@
                 height="238"
                 loading="lazy"
               >
+
             </div>
+
             <div class="f-resource-body">
+
               <span>Forethought</span>
-              <h3>Research on the implications of advanced AI for humanity's future</h3>
+
+              <h3>
+                Research on the implications of advanced AI for humanity's future
+              </h3>
+
               <span class="f-resource-link">Read more →</span>
+
             </div>
+
           </a>
+
+
+          <!-- Global health -->
 
           <a
             class="f-resource-card"
@@ -509,7 +657,9 @@
             target="_blank"
             rel="noopener noreferrer"
           >
+
             <div class="f-resource-image">
+
               <img
                 src="/images/resources/givewell.webp"
                 alt="A woman holding her infant outdoors"
@@ -517,13 +667,25 @@
                 height="255"
                 loading="lazy"
               >
+
             </div>
+
             <div class="f-resource-body">
+
               <span>GiveWell</span>
-              <h3>Finding effective global health and poverty interventions</h3>
+
+              <h3>
+                Finding effective global health and poverty interventions
+              </h3>
+
               <span class="f-resource-link">Read more →</span>
+
             </div>
+
           </a>
+
+
+          <!-- Lead exposure -->
 
           <a
             class="f-resource-card"
@@ -531,7 +693,9 @@
             target="_blank"
             rel="noopener noreferrer"
           >
+
             <div class="f-resource-image">
+
               <img
                 src="/images/resources/leep.webp"
                 alt="A child walking beside a painted wall"
@@ -539,13 +703,25 @@
                 height="256"
                 loading="lazy"
               >
+
             </div>
+
             <div class="f-resource-body">
+
               <span>Lead Exposure Elimination Project</span>
-              <h3>Reducing childhood lead exposure through effective interventions</h3>
+
+              <h3>
+                Reducing childhood lead exposure through effective interventions
+              </h3>
+
               <span class="f-resource-link">Read more →</span>
+
             </div>
+
           </a>
+
+
+          <!-- Direct cash transfers -->
 
           <a
             class="f-resource-card"
@@ -553,7 +729,9 @@
             target="_blank"
             rel="noopener noreferrer"
           >
+
             <div class="f-resource-image">
+
               <img
                 src="/images/resources/givedirectly.webp"
                 alt="A GiveDirectly staff member visiting a recipient"
@@ -561,21 +739,36 @@
                 height="256"
                 loading="lazy"
               >
+
             </div>
+
             <div class="f-resource-body">
+
               <span>GiveDirectly</span>
-              <h3>Using direct cash transfers to help people living in poverty</h3>
+
+              <h3>
+                Using direct cash transfers to help people living in poverty
+              </h3>
+
               <span class="f-resource-link">Read more →</span>
+
             </div>
+
           </a>
 
         </div>
+
       </div>
+
     </section>
 
 
-    <!-- FINAL CALL TO ACTION -->
+    <!-- =====================================================
+         FINAL CALL TO ACTION
+         ===================================================== -->
+
     <section class="f-final-cta">
+
       <div class="f-container">
 
         <span class="f-eyebrow">
@@ -602,12 +795,15 @@
         </a>
 
       </div>
+
     </section>
 
   </main>
 
+  <!-- Shared footer -->
   <div id="site-footer"></div>
 
+  <!-- Shared navigation, footer and site functionality -->
   <script src="/js/components.js" defer></script>
 
 </body>
