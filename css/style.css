@@ -921,3 +921,256 @@ html[data-theme="dark"] .f-resource-image.f-resource-contain {
     animation-iteration-count: 1 !important;
   }
 }
+
+/* ==========================================================
+   EA SOMALIA — SHARED NAVIGATION RESTORATION
+   Works with js/components.js
+   ========================================================== */
+
+.nav {
+  position: sticky;
+  top: 12px;
+  z-index: 1000;
+  width: min(1120px, calc(100% - 40px));
+  margin: 12px auto 0;
+  background: #0f2440;
+  border: 1px solid rgba(255,255,255,.12);
+  border-radius: 17px;
+  box-shadow: 0 8px 25px rgba(15,36,64,.12);
+}
+
+.nav .wrap {
+  width: 100%;
+  min-height: 70px;
+  padding: 0 16px;
+  margin: 0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 25px;
+}
+
+.nav .logo {
+  display: flex;
+  align-items: center;
+  flex-shrink: 0;
+  text-decoration: none;
+}
+
+.nav .logo img {
+  display: block;
+  width: 43px;
+  height: 43px;
+  object-fit: contain;
+  background: #fff;
+  border-radius: 10px;
+}
+
+.nav .menu {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 25px;
+  padding: 0;
+  margin: 0;
+  list-style: none;
+}
+
+.nav .menu > li {
+  position: relative;
+  padding: 0;
+  margin: 0;
+  list-style: none;
+}
+
+.nav .menu a,
+.nav .menu > li > button {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 10px 0;
+  border: 0;
+  background: transparent;
+  color: #f3f7fc;
+  font-family: "Inter", sans-serif;
+  font-size: 13px;
+  font-weight: 500;
+  line-height: 1.4;
+  text-decoration: none;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: color .2s ease;
+}
+
+.nav .menu a:hover,
+.nav .menu > li > button:hover,
+.nav .menu a[aria-current="page"] {
+  color: #83bdff;
+}
+
+.nav .menu .btn.sm {
+  padding: 11px 17px;
+  border: 1px solid rgba(255,255,255,.2);
+  border-radius: 9px;
+  background: #1d62ac;
+  color: #fff;
+  font-weight: 700;
+}
+
+.nav .menu .btn.sm:hover {
+  background: #3386d5;
+  color: #fff;
+}
+
+.nav .chev {
+  font-size: 11px;
+}
+
+/* Dropdown */
+
+.nav .drop {
+  position: absolute;
+  top: calc(100% + 10px);
+  left: 0;
+  z-index: 1001;
+  display: none;
+  width: 285px;
+  padding: 9px;
+  background: #fff;
+  border: 1px solid #e5ebf2;
+  border-radius: 12px;
+  box-shadow: 0 15px 35px rgba(15,36,64,.15);
+}
+
+.nav .has-drop.open .drop {
+  display: block;
+}
+
+.nav .drop a {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  width: 100%;
+  padding: 12px;
+  border-radius: 8px;
+  color: #182b43;
+  font-size: 12px;
+  white-space: normal;
+}
+
+.nav .drop a:hover {
+  background: #f1f6fc;
+  color: #1d62ac;
+}
+
+.nav .drop .tag {
+  flex-shrink: 0;
+  padding: 3px 7px;
+  border-radius: 5px;
+  background: #edf2f7;
+  color: #718096;
+  font-size: 9px;
+  font-weight: 700;
+}
+
+/* Mobile button */
+
+.nav .burger {
+  display: none;
+  width: 42px;
+  height: 42px;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid rgba(255,255,255,.2);
+  border-radius: 9px;
+  background: transparent;
+  color: #fff;
+  font-size: 21px;
+  cursor: pointer;
+}
+
+/* Dark mode dropdown */
+
+html[data-theme="dark"] .nav .drop {
+  background: #192a3e;
+  border-color: #2a3c51;
+}
+
+html[data-theme="dark"] .nav .drop a {
+  color: #edf3fa;
+}
+
+html[data-theme="dark"] .nav .drop a:hover {
+  background: #263b53;
+  color: #91c8ff;
+}
+
+html[data-theme="dark"] .nav .drop .tag {
+  background: #2a3c51;
+  color: #b4c5d8;
+}
+
+/* Responsive navigation */
+
+@media (max-width: 900px) {
+  .nav .wrap {
+    min-height: 65px;
+  }
+
+  .nav .burger {
+    display: inline-flex;
+  }
+
+  .nav .menu {
+    position: absolute;
+    top: calc(100% + 8px);
+    left: 0;
+    right: 0;
+    display: none;
+    align-items: stretch;
+    flex-direction: column;
+    gap: 3px;
+    padding: 15px;
+    background: #0f2440;
+    border: 1px solid rgba(255,255,255,.12);
+    border-radius: 13px;
+    box-shadow: 0 15px 35px rgba(15,36,64,.2);
+  }
+
+  .nav .menu.show {
+    display: flex;
+  }
+
+  .nav .menu > li {
+    width: 100%;
+  }
+
+  .nav .menu a,
+  .nav .menu > li > button {
+    width: 100%;
+    padding: 12px;
+  }
+
+  .nav .menu .btn.sm {
+    justify-content: center;
+    margin-top: 5px;
+  }
+
+  .nav .drop {
+    position: static;
+    width: 100%;
+    margin: 5px 0 8px;
+    box-shadow: none;
+  }
+}
+
+@media (max-width: 420px) {
+  .nav {
+    width: calc(100% - 24px);
+  }
+
+  .nav .wrap {
+    padding: 0 12px;
+  }
+}
