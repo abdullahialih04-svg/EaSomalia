@@ -1,374 +1,52 @@
 
 <!doctype html>
 <html lang="en" data-theme="light">
+
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
 
-  <title>EA Fellowship 2027 | EA Somalia</title>
-
-  <link rel="icon" href="/images/logo.png">
+  <title>EA Fellowship 2027</title>
 
   <meta
     name="description"
-    content="Apply for the 2027 Introduction to Effective Altruism Somalia Fellowship. Explore how to do the most good through five weeks of readings and small-group discussions."
+    content="Apply for the 2027 Introduction to Effective Altruism Fellowship. Five weeks of curated readings, small-group discussions and guided learning."
   >
 
-  <meta name="theme-color" content="#1d62ac">
+  <meta name="theme-color" content="#0f2440">
 
+  <link rel="icon" href="/images/logo.png">
+
+  <!-- Fonts -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 
   <link
-    href="https://fonts.googleapis.com/css2?family=Caveat:wght@600&family=Inter:wght@400;500;600;700;800&family=Source+Serif+4:wght@600;700&display=swap"
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Source+Serif+4:wght@600;700;800&family=Caveat:wght@600&display=swap"
     rel="stylesheet"
   >
 
+  <!-- Theme initialization -->
   <script>
     (function () {
       try {
-        var t = localStorage.getItem("ea-somalia-theme");
+        var theme = localStorage.getItem("ea-somalia-theme");
 
-        if (t !== "light" && t !== "dark") {
-          t = matchMedia("(prefers-color-scheme: dark)").matches
+        if (theme !== "light" && theme !== "dark") {
+          theme = window.matchMedia("(prefers-color-scheme: dark)").matches
             ? "dark"
             : "light";
         }
 
-        document.documentElement.dataset.theme = t;
-      } catch (e) {}
+        document.documentElement.dataset.theme = theme;
+      } catch (error) {
+        document.documentElement.dataset.theme = "light";
+      }
     })();
   </script>
 
+  <!-- Global CSS including fellowship styles -->
   <link rel="stylesheet" href="/css/style.css">
-
-  <style>
-    /* =========================================
-       FELLOWSHIP PAGE
-    ========================================= */
-
-    .fellowship-page {
-      --f-blue: #1d62ac;
-      --f-bright: #3386d5;
-      --f-navy: #0f2440;
-    }
-
-    .fellowship-hero {
-      padding: 85px 0 75px;
-      overflow: hidden;
-    }
-
-    .fellowship-hero .wrap {
-      display: grid;
-      grid-template-columns: 1.05fr .95fr;
-      align-items: center;
-      gap: 55px;
-    }
-
-    .fellowship-label {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      padding: 9px 15px;
-      border-radius: 30px;
-      background: rgba(51, 134, 213, .11);
-      color: var(--f-blue);
-      font-size: 13px;
-      font-weight: 700;
-      margin-bottom: 22px;
-    }
-
-    .fellowship-label span {
-      width: 8px;
-      height: 8px;
-      border-radius: 50%;
-      background: #22a06b;
-    }
-
-    .fellowship-hero h1 {
-      font-family: "Source Serif 4", serif;
-      font-size: clamp(38px, 5vw, 60px);
-      line-height: 1.12;
-      letter-spacing: -1.8px;
-      margin: 0 0 22px;
-      max-width: 650px;
-    }
-
-    .fellowship-hero h1 strong {
-      color: var(--f-blue);
-    }
-
-    .fellowship-intro {
-      font-size: 17px;
-      line-height: 1.85;
-      max-width: 600px;
-      opacity: .85;
-    }
-
-    .fellowship-actions {
-      display: flex;
-      align-items: center;
-      flex-wrap: wrap;
-      gap: 15px;
-      margin-top: 30px;
-    }
-
-    .fellowship-actions .btn {
-      padding: 14px 25px;
-    }
-
-    .fellowship-note {
-      font-size: 13px;
-      opacity: .7;
-    }
-
-    .fellowship-image {
-      width: 100%;
-      border-radius: 20px;
-      display: block;
-      object-fit: cover;
-      aspect-ratio: 1.45;
-      box-shadow: 0 20px 55px rgba(15, 36, 64, .13);
-    }
-
-    /* Programme information */
-
-    .programme-section {
-      padding: 65px 0 75px;
-      background: var(--surface, transparent);
-    }
-
-    .programme-heading {
-      max-width: 680px;
-      margin-bottom: 35px;
-    }
-
-    .programme-heading h2 {
-      font-family: "Source Serif 4", serif;
-      font-size: clamp(28px, 4vw, 38px);
-      margin-bottom: 12px;
-    }
-
-    .programme-heading p {
-      line-height: 1.8;
-      opacity: .8;
-    }
-
-    .programme-grid {
-      display: grid;
-      grid-template-columns: repeat(4, minmax(0, 1fr));
-      gap: 18px;
-    }
-
-    .programme-card {
-      padding: 25px 22px;
-      border: 1px solid var(--border, rgba(128,128,128,.2));
-      border-radius: 16px;
-      background: var(--card, transparent);
-      transition: transform .2s ease, box-shadow .2s ease;
-    }
-
-    .programme-card:hover {
-      transform: translateY(-4px);
-      box-shadow: 0 12px 30px rgba(15, 36, 64, .08);
-    }
-
-    .programme-icon {
-      width: 48px;
-      height: 48px;
-      display: grid;
-      place-items: center;
-      border-radius: 13px;
-      background: rgba(51, 134, 213, .12);
-      color: var(--f-blue);
-      margin-bottom: 20px;
-    }
-
-    .programme-icon svg {
-      width: 24px;
-      height: 24px;
-      stroke: currentColor;
-      fill: none;
-      stroke-width: 1.8;
-      stroke-linecap: round;
-      stroke-linejoin: round;
-    }
-
-    .programme-card h3 {
-      font-size: 16px;
-      margin: 0 0 9px;
-    }
-
-    .programme-card p {
-      font-size: 13px;
-      line-height: 1.7;
-      opacity: .75;
-      margin: 0;
-    }
-
-    /* Application */
-
-    .application-section {
-      padding: 75px 0;
-    }
-
-    .application-box {
-      padding: 40px;
-      border-radius: 20px;
-      background: var(--f-navy);
-      color: #fff;
-      display: grid;
-      grid-template-columns: 1fr auto;
-      align-items: center;
-      gap: 35px;
-    }
-
-    .application-box h2 {
-      font-family: "Source Serif 4", serif;
-      font-size: 30px;
-      margin: 0 0 12px;
-      color: #fff;
-    }
-
-    .application-box p {
-      line-height: 1.8;
-      opacity: .85;
-      max-width: 620px;
-      margin: 0;
-    }
-
-    .application-box .btn {
-      background: #fff;
-      color: var(--f-navy);
-      white-space: nowrap;
-    }
-
-    .application-box .btn:hover {
-      background: #eaf3fc;
-    }
-
-    .application-progress {
-      margin-top: 25px;
-      max-width: 350px;
-    }
-
-    .progress-label {
-      display: flex;
-      justify-content: space-between;
-      font-size: 12px;
-      margin-bottom: 10px;
-      opacity: .85;
-    }
-
-    .progress-track {
-      height: 5px;
-      background: rgba(255,255,255,.2);
-      border-radius: 10px;
-      overflow: hidden;
-    }
-
-    .progress-fill {
-      width: 33.333%;
-      height: 100%;
-      background: #70b8ff;
-      border-radius: 10px;
-    }
-
-    /* Why section */
-
-    .why-section {
-      padding: 70px 0;
-    }
-
-    .why-section .twocol {
-      align-items: start;
-      gap: 55px;
-    }
-
-    .why-section h2 {
-      font-family: "Source Serif 4", serif;
-      font-size: 32px;
-      margin-bottom: 20px;
-    }
-
-    .why-section p {
-      line-height: 1.9;
-      opacity: .85;
-    }
-
-    .fellowship-side {
-      padding: 30px;
-      border-radius: 16px;
-      border: 1px solid var(--border, rgba(128,128,128,.2));
-      background: var(--card, transparent);
-    }
-
-    .fellowship-side h3 {
-      font-size: 19px;
-      margin-top: 0;
-    }
-
-    .fellowship-side dl {
-      margin: 25px 0;
-    }
-
-    .fellowship-side dt {
-      font-size: 12px;
-      font-weight: 700;
-      opacity: .65;
-      margin-top: 18px;
-    }
-
-    .fellowship-side dd {
-      margin: 5px 0 0;
-      font-size: 14px;
-    }
-
-    .fellowship-side .btn {
-      display: inline-block;
-      margin-top: 10px;
-    }
-
-    /* Responsive */
-
-    @media (max-width: 900px) {
-      .fellowship-hero .wrap {
-        grid-template-columns: 1fr;
-        gap: 35px;
-      }
-
-      .programme-grid {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-      }
-
-      .application-box {
-        grid-template-columns: 1fr;
-      }
-    }
-
-    @media (max-width: 600px) {
-      .fellowship-hero {
-        padding: 55px 0;
-      }
-
-      .programme-grid {
-        grid-template-columns: 1fr;
-      }
-
-      .application-box {
-        padding: 28px 22px;
-      }
-
-      .fellowship-actions {
-        align-items: stretch;
-        flex-direction: column;
-      }
-
-      .fellowship-actions .btn {
-        text-align: center;
-      }
-    }
-  </style>
 </head>
 
 <body class="fellowship-page">
@@ -377,149 +55,132 @@
 
   <main>
 
-    <!-- =====================================
-         HERO
-    ====================================== -->
+    <!-- HERO -->
+    <section class="f-hero">
+      <div class="f-container f-hero-grid">
 
-    <section class="fellowship-hero">
-      <div class="wrap">
+        <div class="f-hero-content">
 
-        <div>
-
-          <div class="fellowship-label">
-            <span></span>
+          <div class="f-status">
+            <span class="f-status-dot"></span>
             Applications open · 2027 Cohort
           </div>
 
           <h1>
             Introduction to
-            <strong>Effective Altruism</strong>
-            Somalia Fellowship
+            <span>Effective Altruism</span>
+            Fellowship
           </h1>
 
-          <p class="fellowship-intro">
+          <p class="f-hero-description">
             How can we make the world a better place as effectively
             as possible?
 
-            Join the EA Somalia Fellowship to explore this question
-            through five weeks of curated readings, thoughtful
-            discussions, and practical exercises.
-
-            Discover how to compare opportunities, think critically
-            about global challenges, and find ways to make a meaningful
-            difference.
+            Join the EA Fellowship to explore this question through
+            five weeks of curated readings, thoughtful discussions
+            and practical exercises. Learn to compare opportunities,
+            think critically about global challenges and discover
+            ways to make a meaningful difference.
           </p>
 
-          <div class="fellowship-actions">
+          <div class="f-hero-actions">
 
             <a
-              class="btn"
+              class="f-button f-button-primary"
               href="https://easomaliafellowship.zite.so/"
               target="_blank"
-              rel="noopener"
+              rel="noopener noreferrer"
             >
               Apply for the 2027 cohort →
             </a>
 
-            <a class="btn btn-outline" href="#programme">
+            <a
+              class="f-button f-button-secondary"
+              href="#programme"
+            >
               Explore the programme
             </a>
 
           </div>
 
-          <p class="fellowship-note">
-            Free to participate · Participants from all countries welcome
-          </p>
+          <div class="f-hero-note">
+            <span>Free to participate</span>
+            <span>·</span>
+            <span>Participants from all countries welcome</span>
+          </div>
 
         </div>
 
-        <div>
+        <div class="f-hero-visual">
+
           <img
-            class="fellowship-image"
+            class="f-hero-image"
             src="/images/ea-fellowship-call.webp"
-            alt="Members of the EA Somalia community connecting during an online fellowship session"
+            alt="Participants connecting during an online EA Fellowship discussion"
             width="1000"
-            height="690"
+            height="436"
+            loading="eager"
+            fetchpriority="high"
           >
+
+          <div class="f-image-caption">
+            <span>✦</span>
+            Learning together. Creating positive change.
+          </div>
+
         </div>
 
       </div>
     </section>
 
 
-    <!-- =====================================
-         PROGRAMME FEATURES
-    ====================================== -->
+    <!-- PROGRAMME FEATURES -->
+    <section class="f-features" id="programme">
+      <div class="f-container">
 
-    <section class="programme-section" id="programme">
-
-      <div class="wrap">
-
-        <div class="programme-heading">
+        <div class="f-section-heading">
+          <span class="f-eyebrow">THE FELLOWSHIP</span>
 
           <h2>
-            A structured introduction to doing good, better.
+            Learn, discuss and discover
+            <span>how to do good better.</span>
           </h2>
 
           <p>
-            The five-week programme combines independent learning
-            with collaborative discussions, helping you explore
-            effective altruism and its practical applications.
+            A five-week introduction to effective altruism,
+            combining independent learning with collaborative
+            discussions guided by an experienced facilitator.
           </p>
-
         </div>
 
-        <div class="programme-grid">
+        <div class="f-feature-grid">
 
-          <!-- Five weeks -->
-
-          <article class="programme-card">
-
-            <div class="programme-icon">
+          <article class="f-feature-card">
+            <div class="f-feature-icon">
               <svg viewBox="0 0 24 24" aria-hidden="true">
                 <rect x="3" y="4" width="18" height="17" rx="2"/>
                 <path d="M16 2v4M8 2v4M3 10h18"/>
                 <path d="m9 15 2 2 4-4"/>
               </svg>
             </div>
-
             <h3>5 weeks</h3>
-
-            <p>
-              A structured fellowship with 3–4 hours of engagement
-              each week.
-            </p>
-
+            <p>3–4 hours of engagement each week.</p>
           </article>
 
-
-          <!-- Weekly readings -->
-
-          <article class="programme-card">
-
-            <div class="programme-icon">
+          <article class="f-feature-card">
+            <div class="f-feature-icon">
               <svg viewBox="0 0 24 24" aria-hidden="true">
                 <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/>
                 <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2Z"/>
                 <path d="M8 7h8M8 11h8"/>
               </svg>
             </div>
-
             <h3>Weekly readings</h3>
-
-            <p>
-              Curated core effective altruism material, articles
-              and thought-provoking resources.
-            </p>
-
+            <p>Curated core effective altruism material.</p>
           </article>
 
-
-          <!-- Small groups -->
-
-          <article class="programme-card">
-
-            <div class="programme-icon">
+          <article class="f-feature-card">
+            <div class="f-feature-icon">
               <svg viewBox="0 0 24 24" aria-hidden="true">
                 <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/>
                 <circle cx="9" cy="7" r="4"/>
@@ -527,121 +188,39 @@
                 <path d="M16 3.13a4 4 0 0 1 0 7.75"/>
               </svg>
             </div>
-
             <h3>Small groups</h3>
-
-            <p>
-              Guided discussions with peers and an experienced
-              fellowship facilitator.
-            </p>
-
+            <p>Guided discussions with an experienced facilitator.</p>
           </article>
 
-
-          <!-- Virtual facilitation -->
-
-          <article class="programme-card">
-
-            <div class="programme-icon">
+          <article class="f-feature-card">
+            <div class="f-feature-icon">
               <svg viewBox="0 0 24 24" aria-hidden="true">
                 <circle cx="12" cy="12" r="10"/>
                 <path d="M2 12h20"/>
                 <path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10Z"/>
               </svg>
             </div>
-
             <h3>Fully virtual facilitation</h3>
-
-            <p>
-              Join from anywhere in the world.
-              Somali and English languages available.
-            </p>
-
+            <p>Join from anywhere. Somali and English available.</p>
           </article>
 
         </div>
-
       </div>
-
     </section>
 
 
-    <!-- =====================================
-         APPLICATION CTA
-    ====================================== -->
+    <!-- WHY JOIN -->
+    <section class="f-about">
+      <div class="f-container f-about-grid">
 
-    <section class="application-section">
+        <div class="f-about-content">
 
-      <div class="wrap">
+          <span class="f-eyebrow">WHY JOIN?</span>
 
-        <div class="application-box">
-
-          <div>
-
-            <h2>
-              Ready to explore effective altruism?
-            </h2>
-
-            <p>
-              Take the first step towards joining the EA Somalia
-              Fellowship. Complete the application to tell us
-              about yourself, your interests and why you would
-              like to participate.
-            </p>
-
-            <div class="application-progress">
-
-              <div class="progress-label">
-                <span><strong>Step 1 of 3</strong></span>
-                <span>Application process</span>
-              </div>
-
-              <div
-                class="progress-track"
-                role="progressbar"
-                aria-label="Application progress"
-                aria-valuemin="1"
-                aria-valuemax="3"
-                aria-valuenow="1"
-              >
-                <div class="progress-fill"></div>
-              </div>
-
-            </div>
-
-          </div>
-
-          <div>
-
-            <a
-              class="btn"
-              href="https://easomaliafellowship.zite.so/"
-              target="_blank"
-              rel="noopener"
-            >
-              Start application →
-            </a>
-
-          </div>
-
-        </div>
-
-      </div>
-
-    </section>
-
-
-    <!-- =====================================
-         WHY EFFECTIVE ALTRUISM
-    ====================================== -->
-
-    <section class="section why-section">
-
-      <div class="wrap twocol">
-
-        <div>
-
-          <h2>Why effective altruism?</h2>
+          <h2>
+            Good intentions are important.
+            <span>But how we help matters too.</span>
+          </h2>
 
           <p>
             Most of us want to help others. But good intentions
@@ -656,90 +235,118 @@
           </p>
 
           <p>
-            It encourages us to think about the scale of different
-            problems, how neglected they are, and whether we can
-            make meaningful progress in solving them.
+            It encourages us to consider the scale of different
+            problems, how neglected they are and whether there
+            are effective opportunities to make progress.
           </p>
 
-          <h2 style="margin-top:45px">What will you explore?</h2>
+          <div class="f-learning-list">
 
-          <ol class="steps">
+            <h3>What will you explore?</h3>
 
-            <li>
-              <b>Understanding effective altruism.</b>
-              Explore the core principles of doing good effectively.
-            </li>
+            <ol>
+              <li>
+                <span class="f-step-number">01</span>
+                <div>
+                  <strong>Understanding effective altruism</strong>
+                  <p>Explore the principles of doing good effectively.</p>
+                </div>
+              </li>
 
-            <li>
-              <b>Identifying pressing problems.</b>
-              Compare global health, poverty, animal welfare,
-              AI safety and other important challenges.
-            </li>
+              <li>
+                <span class="f-step-number">02</span>
+                <div>
+                  <strong>Identifying pressing problems</strong>
+                  <p>
+                    Compare global health, poverty, animal welfare,
+                    AI safety and other important challenges.
+                  </p>
+                </div>
+              </li>
 
-            <li>
-              <b>Thinking about solutions.</b>
-              Learn how evidence, cost-effectiveness and
-              strategic thinking can guide decisions.
-            </li>
+              <li>
+                <span class="f-step-number">03</span>
+                <div>
+                  <strong>Evaluating possible solutions</strong>
+                  <p>
+                    Explore evidence, cost-effectiveness and
+                    strategic thinking.
+                  </p>
+                </div>
+              </li>
 
-            <li>
-              <b>Finding your next step.</b>
-              Consider how your career, donations and projects
-              could contribute to positive change.
-            </li>
+              <li>
+                <span class="f-step-number">04</span>
+                <div>
+                  <strong>Finding your next step</strong>
+                  <p>
+                    Consider how your career, giving and projects
+                    could contribute to positive change.
+                  </p>
+                </div>
+              </li>
+            </ol>
 
-          </ol>
-
+          </div>
         </div>
 
 
-        <!-- Programme details -->
+        <!-- PROGRAMME DETAILS -->
+        <aside class="f-details-card">
 
-        <aside class="fellowship-side">
-
-          <h3>2027 Fellowship details</h3>
-
-          <p>
-            A free, facilitated learning experience for people
-            interested in making a positive difference.
-          </p>
+          <div class="f-details-header">
+            <span class="f-details-tag">2027 COHORT</span>
+            <h3>Programme details</h3>
+            <p>Everything you need to know before applying.</p>
+          </div>
 
           <dl>
+            <div>
+              <dt>Duration</dt>
+              <dd>5 weeks</dd>
+            </div>
 
-            <dt>Programme</dt>
-            <dd>Introduction to Effective Altruism</dd>
+            <div>
+              <dt>Programme dates</dt>
+              <dd>23 December 2026 – 8 February 2027</dd>
+            </div>
 
-            <dt>Duration</dt>
-            <dd>5 weeks</dd>
+            <div>
+              <dt>Weekly commitment</dt>
+              <dd>3–4 hours</dd>
+            </div>
 
-            <dt>Dates</dt>
-            <dd>23 December 2026 – 8 February 2027</dd>
+            <div>
+              <dt>Format</dt>
+              <dd>Fully virtual</dd>
+            </div>
 
-            <dt>Weekly commitment</dt>
-            <dd>3–4 hours</dd>
+            <div>
+              <dt>Languages</dt>
+              <dd>Somali and English</dd>
+            </div>
 
-            <dt>Format</dt>
-            <dd>Fully virtual</dd>
+            <div>
+              <dt>Eligibility</dt>
+              <dd>Participants from all countries</dd>
+            </div>
 
-            <dt>Languages</dt>
-            <dd>Somali and English</dd>
+            <div>
+              <dt>Participation fee</dt>
+              <dd>Free</dd>
+            </div>
 
-            <dt>Eligibility</dt>
-            <dd>Participants from all countries welcome</dd>
-
-            <dt>Price</dt>
-            <dd>Free · Application based</dd>
-
-            <dt>Organiser</dt>
-            <dd>Effective Altruism Somalia</dd>
-
+            <div>
+              <dt>Organiser</dt>
+              <dd>Effective Altruism Somalia</dd>
+            </div>
           </dl>
 
           <a
-            class="btn"
+            class="f-button f-button-primary f-button-full"
             href="https://easomaliafellowship.zite.so/"
             target="_blank"
-            rel="noopener"
+            rel="noopener noreferrer"
           >
             Apply now →
           </a>
@@ -747,38 +354,96 @@
         </aside>
 
       </div>
-
     </section>
 
 
-    <!-- =====================================
-         RESOURCES
-    ====================================== -->
+    <!-- APPLICATION CTA -->
+    <section class="f-application">
+      <div class="f-container">
 
-    <section class="section alt" id="resources">
+        <div class="f-application-card">
 
-      <div class="wrap">
+          <div class="f-application-content">
 
-        <h2>Explore effective altruism</h2>
+            <span class="f-application-eyebrow">
+              2027 FELLOWSHIP APPLICATIONS
+            </span>
 
-        <p>
-          New to effective altruism? Start here.
-          These resources introduce the core ideas and show
-          examples of how evidence-based approaches can
-          make a difference.
-        </p>
+            <h2>
+              Take the first step towards
+              doing good, better.
+            </h2>
 
-        <div class="resgrid">
+            <p>
+              Tell us about yourself, your interests and why
+              you would like to participate in the fellowship.
+              We welcome applicants from all countries.
+            </p>
+
+            <div class="f-progress">
+
+              <div class="f-progress-label">
+                <strong>Step 1 of 3</strong>
+                <span>Application process</span>
+              </div>
+
+              <div
+                class="f-progress-track"
+                role="progressbar"
+                aria-label="Application progress"
+                aria-valuemin="1"
+                aria-valuemax="3"
+                aria-valuenow="1"
+              >
+                <span></span>
+              </div>
+
+            </div>
+
+          </div>
+
+          <div class="f-application-action">
+            <a
+              class="f-button f-button-white"
+              href="https://easomaliafellowship.zite.so/"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              Start your application →
+            </a>
+
+            <span>Free participation · Applications open</span>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+
+    <!-- RESOURCES -->
+    <section class="f-resources" id="resources">
+      <div class="f-container">
+
+        <div class="f-section-heading">
+          <span class="f-eyebrow">GO FURTHER</span>
+
+          <h2>Explore the ideas behind the fellowship.</h2>
+
+          <p>
+            Discover how evidence-based approaches are being
+            used to address important problems around the world.
+          </p>
+        </div>
+
+        <div class="f-resource-grid">
 
           <a
-            class="res"
+            class="f-resource-card"
             href="https://www.effectivealtruism.org/what-is-effective-altruism"
             target="_blank"
-            rel="noopener"
+            rel="noopener noreferrer"
           >
-
-            <div class="resimg contain" style="background:#fef8f3">
-
+            <div class="f-resource-image f-resource-contain">
               <img
                 src="/images/resources/what-is-ea.webp"
                 alt="Introduction to effective altruism"
@@ -786,33 +451,21 @@
                 height="592"
                 loading="lazy"
               >
-
             </div>
-
-            <div class="resbody">
-
-              <span class="resorg">Effective Altruism</span>
-
+            <div class="f-resource-body">
+              <span>Effective Altruism</span>
               <h3>What is effective altruism?</h3>
-
-              <span class="more">
-                Read more →
-              </span>
-
+              <span class="f-resource-link">Read more →</span>
             </div>
-
           </a>
 
-
           <a
-            class="res"
+            class="f-resource-card"
             href="https://coefficientgiving.org/research/how-the-open-wing-alliance-has-helped-free-hundreds-of-millions-of-chickens-from-cages/"
             target="_blank"
-            rel="noopener"
+            rel="noopener noreferrer"
           >
-
-            <div class="resimg">
-
+            <div class="f-resource-image">
               <img
                 src="/images/resources/chickens.webp"
                 alt="A hen standing on grass"
@@ -820,110 +473,65 @@
                 height="256"
                 loading="lazy"
               >
-
             </div>
-
-            <div class="resbody">
-
-              <span class="resorg">Coefficient Giving</span>
-
-              <h3>
-                How the Open Wing Alliance has helped free
-                hundreds of millions of chickens from cages
-              </h3>
-
-              <span class="more">
-                Read more →
-              </span>
-
+            <div class="f-resource-body">
+              <span>Coefficient Giving</span>
+              <h3>How the Open Wing Alliance has helped free chickens from cages</h3>
+              <span class="f-resource-link">Read more →</span>
             </div>
-
           </a>
 
-
           <a
-            class="res"
+            class="f-resource-card"
             href="https://www.forethought.org/research"
             target="_blank"
-            rel="noopener"
+            rel="noopener noreferrer"
           >
-
-            <div class="resimg">
-
+            <div class="f-resource-image">
               <img
                 src="/images/resources/forethought.webp"
-                alt="AI research and future technology"
+                alt="Research on advanced artificial intelligence"
                 width="384"
                 height="238"
                 loading="lazy"
               >
-
             </div>
-
-            <div class="resbody">
-
-              <span class="resorg">Forethought</span>
-
-              <h3>
-                Research on the implications of advanced AI
-                for humanity's future
-              </h3>
-
-              <span class="more">
-                Read more →
-              </span>
-
+            <div class="f-resource-body">
+              <span>Forethought</span>
+              <h3>Research on the implications of advanced AI for humanity's future</h3>
+              <span class="f-resource-link">Read more →</span>
             </div>
-
           </a>
 
-
           <a
-            class="res"
+            class="f-resource-card"
             href="https://www.givewell.org/"
             target="_blank"
-            rel="noopener"
+            rel="noopener noreferrer"
           >
-
-            <div class="resimg">
-
+            <div class="f-resource-image">
               <img
                 src="/images/resources/givewell.webp"
-                alt="A woman standing outdoors holding her infant"
+                alt="A woman holding her infant outdoors"
                 width="384"
                 height="255"
                 loading="lazy"
               >
-
             </div>
-
-            <div class="resbody">
-
-              <span class="resorg">GiveWell</span>
-
-              <h3>
-                Researching and identifying highly effective
-                global health and poverty interventions
-              </h3>
-
-              <span class="more">
-                Read more →
-              </span>
-
+            <div class="f-resource-body">
+              <span>GiveWell</span>
+              <h3>Finding effective global health and poverty interventions</h3>
+              <span class="f-resource-link">Read more →</span>
             </div>
-
           </a>
 
-
           <a
-            class="res"
+            class="f-resource-card"
             href="https://leadelimination.org/how-cost-effective-are-leeps-paint-programs/"
             target="_blank"
-            rel="noopener"
+            rel="noopener noreferrer"
           >
-
-            <div class="resimg">
-
+            <div class="f-resource-image">
               <img
                 src="/images/resources/leep.webp"
                 alt="A child walking beside a painted wall"
@@ -931,38 +539,21 @@
                 height="256"
                 loading="lazy"
               >
-
             </div>
-
-            <div class="resbody">
-
-              <span class="resorg">
-                Lead Exposure Elimination Project
-              </span>
-
-              <h3>
-                Reducing childhood lead exposure through
-                cost-effective interventions
-              </h3>
-
-              <span class="more">
-                Read more →
-              </span>
-
+            <div class="f-resource-body">
+              <span>Lead Exposure Elimination Project</span>
+              <h3>Reducing childhood lead exposure through effective interventions</h3>
+              <span class="f-resource-link">Read more →</span>
             </div>
-
           </a>
 
-
           <a
-            class="res"
+            class="f-resource-card"
             href="https://www.givedirectly.org/"
             target="_blank"
-            rel="noopener"
+            rel="noopener noreferrer"
           >
-
-            <div class="resimg">
-
+            <div class="f-resource-image">
               <img
                 src="/images/resources/givedirectly.webp"
                 alt="A GiveDirectly staff member visiting a recipient"
@@ -970,61 +561,47 @@
                 height="256"
                 loading="lazy"
               >
-
             </div>
-
-            <div class="resbody">
-
-              <span class="resorg">GiveDirectly</span>
-
-              <h3>
-                Using direct cash transfers to help people
-                living in poverty
-              </h3>
-
-              <span class="more">
-                Read more →
-              </span>
-
+            <div class="f-resource-body">
+              <span>GiveDirectly</span>
+              <h3>Using direct cash transfers to help people living in poverty</h3>
+              <span class="f-resource-link">Read more →</span>
             </div>
-
           </a>
 
         </div>
-
       </div>
-
     </section>
 
 
-    <!-- =====================================
-         FINAL APPLICATION CTA
-    ====================================== -->
+    <!-- FINAL CALL TO ACTION -->
+    <section class="f-final-cta">
+      <div class="f-container">
 
-    <section class="section">
-
-      <div class="wrap" style="text-align:center; padding-top:25px; padding-bottom:35px;">
+        <span class="f-eyebrow">
+          EVIDENCE · COMPASSION · IMPACT
+        </span>
 
         <h2>
-          Your journey towards doing good, better starts here.
+          The world can be better.
+          Let's work out how.
         </h2>
 
-        <p style="max-width:600px; margin:15px auto 25px; line-height:1.8;">
-          Join a community of people exploring how to make
-          a meaningful difference in Somalia and around the world.
+        <p>
+          Join a community exploring how to make a meaningful
+          difference in Somalia and around the world.
         </p>
 
         <a
-          class="btn"
+          class="f-button f-button-primary"
           href="https://easomaliafellowship.zite.so/"
           target="_blank"
-          rel="noopener"
+          rel="noopener noreferrer"
         >
-          Apply for the 2027 Fellowship →
+          Join the 2027 Fellowship →
         </a>
 
       </div>
-
     </section>
 
   </main>
