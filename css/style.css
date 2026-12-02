@@ -1,12 +1,14 @@
 
-
 /* ==========================================================
-   EA SOMALIA — COMPLETE BRAND DESIGN SYSTEM
-   Brand: Evidence • Compassion • Impact
-   Primary: #1D62AC | Secondary: #3386D5
+   EA SOMALIA — COMPLETE WEBSITE DESIGN SYSTEM
+   Evidence • Compassion • Impact
+   Global styles + Navigation + Fellowship
    ========================================================== */
 
-/* ---------- 1. Brand tokens ---------- */
+
+/* ==========================================================
+   1. BRAND VARIABLES
+   ========================================================== */
 
 :root {
   color-scheme: light;
@@ -15,30 +17,27 @@
   --brand-bright: #3386d5;
   --brand-navy: #0f2440;
   --brand-light: #edf5fd;
-  --brand-border: #d9e4f0;
 
   --bg: #ffffff;
   --bg-soft: #f5f8fc;
   --surface: #ffffff;
-  --surface-hover: #f1f7fe;
+  --surface-hover: #eef5fc;
 
   --text: #0f2440;
   --text-secondary: #4b5f78;
-  --text-muted: #64748b;
+  --text-muted: #718096;
 
+  --border: #dce6f0;
   --nav-bg: #0f2440;
   --nav-text: #f1f6fd;
-  --nav-border: #29496e;
-
   --footer-bg: #0f2440;
-  --footer-text: #eaf3fc;
 
   --success: #26734d;
   --warning: #8a5a00;
 
-  --shadow-sm: 0 3px 12px rgba(15, 36, 64, 0.05);
-  --shadow-md: 0 10px 28px rgba(15, 36, 64, 0.09);
-  --shadow-lg: 0 20px 48px rgba(15, 36, 64, 0.14);
+  --shadow-sm: 0 3px 12px rgba(15,36,64,.05);
+  --shadow-md: 0 10px 28px rgba(15,36,64,.09);
+  --shadow-lg: 0 20px 48px rgba(15,36,64,.14);
 
   --radius-sm: 8px;
   --radius-md: 14px;
@@ -46,17 +45,19 @@
   --radius-pill: 999px;
 
   --content-width: 1120px;
-  --nav-height: 72px;
+  --nav-height: 70px;
 
-  --font-body: "Inter", system-ui, -apple-system, BlinkMacSystemFont,
-    "Segoe UI", sans-serif;
+  --font-body: "Inter", system-ui, sans-serif;
   --font-heading: "Source Serif 4", Georgia, serif;
   --font-hand: "Caveat", cursive;
 
   --transition: 180ms ease;
 }
 
-/* ---------- 2. Dark theme ---------- */
+
+/* ==========================================================
+   2. DARK THEME
+   ========================================================== */
 
 html[data-theme="dark"] {
   color-scheme: dark;
@@ -65,33 +66,33 @@ html[data-theme="dark"] {
   --brand-bright: #8bc2ff;
   --brand-navy: #101827;
   --brand-light: #1b3452;
-  --brand-border: #35465d;
 
   --bg: #101827;
   --bg-soft: #131f31;
   --surface: #19263a;
-  --surface-hover: #21334b;
+  --surface-hover: #243851;
 
   --text: #f1f5fb;
   --text-secondary: #c4d0df;
   --text-muted: #9fb0c5;
 
+  --border: #35465d;
   --nav-bg: #0b1422;
   --nav-text: #f1f5fb;
-  --nav-border: #34465e;
-
   --footer-bg: #090f1b;
-  --footer-text: #eaf3fc;
 
   --success: #8bd4aa;
   --warning: #ffd078;
 
-  --shadow-sm: 0 3px 12px rgba(0, 0, 0, 0.15);
-  --shadow-md: 0 10px 28px rgba(0, 0, 0, 0.23);
-  --shadow-lg: 0 20px 48px rgba(0, 0, 0, 0.3);
+  --shadow-sm: 0 3px 12px rgba(0,0,0,.15);
+  --shadow-md: 0 10px 28px rgba(0,0,0,.23);
+  --shadow-lg: 0 20px 48px rgba(0,0,0,.3);
 }
 
-/* ---------- 3. Reset ---------- */
+
+/* ==========================================================
+   3. RESET AND GLOBAL TYPOGRAPHY
+   ========================================================== */
 
 *,
 *::before,
@@ -112,11 +113,11 @@ body {
   background: var(--bg);
   color: var(--text);
   font-family: var(--font-body);
-  font-size: 17px;
+  font-size: 16px;
   line-height: 1.75;
   -webkit-font-smoothing: antialiased;
   text-rendering: optimizeLegibility;
-  transition: background-color var(--transition), color var(--transition);
+  transition: background var(--transition), color var(--transition);
 }
 
 img,
@@ -168,12 +169,12 @@ h3,
 h4,
 h5,
 h6 {
-  margin: 0 0 0.6em;
+  margin: 0 0 .6em;
   color: var(--text);
   font-family: var(--font-heading);
   font-weight: 700;
   line-height: 1.2;
-  letter-spacing: -0.025em;
+  letter-spacing: -.025em;
 }
 
 h1 {
@@ -213,7 +214,7 @@ ol {
 }
 
 .wrap {
-  width: min(1120px, calc(100% - 48px));
+  width: min(var(--content-width), calc(100% - 48px));
   margin-inline: auto;
 }
 
@@ -223,7 +224,7 @@ ol {
   height: 1px;
   padding: 0;
   overflow: hidden;
-  clip: rect(0, 0, 0, 0);
+  clip: rect(0,0,0,0);
   white-space: nowrap;
   border: 0;
 }
@@ -243,12 +244,22 @@ ol {
   top: 16px;
 }
 
-/* ---------- 4. Navigation ---------- */
+
+/* ==========================================================
+   4. SHARED NAVIGATION
+   Compatible with js/components.js
+   ========================================================== */
+
+#site-nav {
+  position: relative;
+  z-index: 1000;
+}
 
 header.nav {
   position: sticky;
   top: 0;
   z-index: 1000;
+  width: 100%;
   padding: 10px 16px;
   background: var(--bg);
 }
@@ -260,28 +271,30 @@ header.nav .wrap,
   align-items: center;
   justify-content: space-between;
   gap: 20px;
+
   width: min(1160px, 100%);
   min-height: var(--nav-height);
   margin-inline: auto;
   padding: 10px 16px;
-  border: 1px solid var(--nav-border);
+
+  border: 1px solid var(--border);
   border-radius: 16px;
   background: var(--nav-bg);
   box-shadow: var(--shadow-md);
 }
 
-/* Logo: always retain the white canvas */
+/* Logo */
+
 .logo {
   display: inline-flex;
   flex-shrink: 0;
   align-items: center;
-  gap: 11px;
+  gap: 10px;
+
   color: #ffffff;
   font-family: var(--font-body);
-  font-size: 1.04rem;
+  font-size: 1rem;
   font-weight: 700;
-  letter-spacing: -0.035em;
-  line-height: 1.3;
   text-decoration: none;
 }
 
@@ -289,28 +302,26 @@ header.nav .wrap,
   color: #ffffff;
 }
 
-.logo b {
-  color: #8dc2ff;
-  font-weight: 700;
-}
-
 .logo img {
+  display: block;
   flex-shrink: 0;
   width: 46px;
   height: 46px;
   padding: 4px;
+
   border: 1px solid #e0eaf5;
   border-radius: 10px;
   background: #ffffff;
   object-fit: contain;
-  object-position: center;
 }
 
-/* Navigation links */
+/* Navigation menu */
+
 .menu {
   display: flex;
   align-items: center;
   gap: 3px;
+
   margin: 0;
   padding: 0;
   list-style: none;
@@ -318,6 +329,9 @@ header.nav .wrap,
 
 .menu > li {
   position: relative;
+  margin: 0;
+  padding: 0;
+  list-style: none;
 }
 
 .menu > li > a,
@@ -326,16 +340,19 @@ header.nav .wrap,
   align-items: center;
   justify-content: center;
   gap: 6px;
+
   min-height: 42px;
   padding: 9px 11px;
+
   border: 1px solid transparent;
   border-radius: 9px;
   background: transparent;
+
   color: var(--nav-text);
   font-family: var(--font-body);
-  font-size: 0.88rem;
+  font-size: 13px;
   font-weight: 500;
-  line-height: 1.35;
+  line-height: 1.4;
   text-decoration: none;
   white-space: nowrap;
   cursor: pointer;
@@ -346,9 +363,11 @@ header.nav .wrap,
 .menu > li > a[aria-current="page"],
 .menu > li > button[aria-expanded="true"] {
   border-color: #36597f;
-  background: rgba(255, 255, 255, 0.09);
+  background: rgba(255,255,255,.09);
   color: #ffffff;
 }
+
+/* Fellowship navigation CTA */
 
 .menu > li > a.btn,
 .menu > li > a.btn:hover {
@@ -359,7 +378,8 @@ header.nav .wrap,
   color: #ffffff;
 }
 
-/* Dropdown menus */
+/* Dropdown */
+
 .has-drop {
   position: relative;
 }
@@ -369,30 +389,32 @@ header.nav .wrap,
   top: calc(100% + 9px);
   left: 0;
   z-index: 1200;
+
   display: block;
   width: max-content;
   min-width: 270px;
   max-width: min(380px, 90vw);
   padding: 8px;
-  border: 1px solid var(--brand-border);
+
+  border: 1px solid var(--border);
   border-radius: 13px;
   background: var(--surface);
   box-shadow: var(--shadow-lg);
+
   opacity: 0;
   visibility: hidden;
   pointer-events: none;
   transform: translateY(-5px);
-  transition:
-    opacity 160ms ease,
-    transform 160ms ease,
+
+  transition: opacity 160ms ease, transform 160ms ease,
     visibility 160ms ease;
 }
 
 .drop::before {
   position: absolute;
   top: -10px;
-  right: 0;
   left: 0;
+  right: 0;
   height: 10px;
   content: "";
 }
@@ -411,22 +433,25 @@ header.nav .wrap,
   align-items: center;
   justify-content: space-between;
   gap: 12px;
+
   padding: 11px 12px;
   border-radius: 8px;
+
   color: var(--text);
-  font-size: 0.9rem;
+  font-size: 13px;
   line-height: 1.45;
   text-decoration: none;
 }
 
-.drop a:hover {
+.drop a:hover,
+.drop a[aria-current="page"] {
   background: var(--surface-hover);
   color: var(--brand-blue);
 }
 
 .chev {
   display: inline-block;
-  font-size: 0.75em;
+  font-size: 11px;
   transition: transform var(--transition);
 }
 
@@ -440,59 +465,66 @@ header.nav .wrap,
   border-radius: var(--radius-pill);
   background: #f5c66b;
   color: #172b42;
-  font-size: 0.68rem;
+  font-size: 10px;
   font-weight: 700;
-  line-height: 1.5;
 }
+
+/* Mobile hamburger */
 
 .burger {
   display: none;
   align-items: center;
   justify-content: center;
+
   width: 44px;
   height: 44px;
+
   border: 1px solid #456484;
   border-radius: 10px;
   background: transparent;
   color: #ffffff;
-  font-size: 1.5rem;
-  line-height: 1;
+  font-size: 22px;
   cursor: pointer;
 }
 
-/* ---------- 5. Buttons ---------- */
+
+/* ==========================================================
+   5. BUTTONS
+   ========================================================== */
 
 .btn {
   display: inline-flex;
   align-items: center;
   justify-content: center;
   gap: 8px;
+
   min-height: 48px;
   padding: 12px 22px;
+
   border: 1px solid var(--brand-blue);
   border-radius: 10px;
   background: var(--brand-blue);
-  box-shadow: 0 4px 12px rgba(29, 98, 172, 0.15);
+  box-shadow: 0 4px 12px rgba(29,98,172,.15);
+
   color: #ffffff;
-  font-size: 0.95rem;
+  font-size: 14px;
   font-weight: 600;
   line-height: 1.4;
   text-align: center;
   text-decoration: none;
   cursor: pointer;
-  transition:
-    transform var(--transition),
+
+  transition: transform var(--transition),
     background var(--transition),
-    border-color var(--transition),
     box-shadow var(--transition);
 }
 
 .btn:hover {
-  transform: translateY(-1px);
+  transform: translateY(-2px);
   border-color: #164e8c;
   background: #164e8c;
-  box-shadow: var(--shadow-sm);
   color: #ffffff;
+  box-shadow: var(--shadow-sm);
 }
 
 .btn:active {
@@ -500,10 +532,10 @@ header.nav .wrap,
 }
 
 .btn.ghost {
-  border-color: var(--brand-border);
+  border-color: var(--border);
   background: var(--surface);
-  box-shadow: none;
   color: var(--text);
+  box-shadow: none;
 }
 
 .btn.ghost:hover {
@@ -515,7 +547,7 @@ header.nav .wrap,
 .btn.sm {
   min-height: 39px;
   padding: 8px 15px;
-  font-size: 0.86rem;
+  font-size: 13px;
 }
 
 .actions {
@@ -525,13 +557,17 @@ header.nav .wrap,
   margin-top: 26px;
 }
 
-/* ---------- 6. Hero section ---------- */
+
+/* ==========================================================
+   6. GENERAL HERO
+   ========================================================== */
 
 .hero {
   position: relative;
-  padding: clamp(58px, 8vw, 96px) 0 82px;
+  padding: clamp(58px,8vw,96px) 0 82px;
   overflow: hidden;
-  border-bottom: 1px solid var(--brand-border);
+
+  border-bottom: 1px solid var(--border);
   background:
     radial-gradient(ellipse at 88% 10%, #eaf4ff 0, transparent 44%),
     var(--bg);
@@ -539,9 +575,9 @@ header.nav .wrap,
 
 .hero .wrap {
   display: grid;
-  grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
+  grid-template-columns: minmax(0,1.05fr) minmax(0,.95fr);
   align-items: center;
-  gap: clamp(28px, 5vw, 58px);
+  gap: clamp(28px,5vw,58px);
 }
 
 .hero.single .wrap {
@@ -551,13 +587,13 @@ header.nav .wrap,
 .hero h1 {
   max-width: 760px;
   margin-bottom: 22px;
-  font-size: clamp(2.8rem, 6.2vw, 4.55rem);
+  font-size: clamp(2.8rem,6.2vw,4.55rem);
   line-height: 1.08;
-  letter-spacing: -0.045em;
+  letter-spacing: -.045em;
 }
 
 .hero p {
-  font-size: clamp(1.05rem, 1.5vw, 1.2rem);
+  font-size: clamp(1rem,1.5vw,1.2rem);
 }
 
 .pill {
@@ -565,18 +601,20 @@ header.nav .wrap,
   align-items: center;
   margin-bottom: 22px;
   padding: 7px 14px;
+
   border: 1px solid #c9def4;
   border-radius: var(--radius-pill);
   background: #f0f7ff;
   color: #1d62ac;
-  font-size: 0.82rem;
+
+  font-size: 13px;
   font-weight: 600;
 }
 
 .under {
   background: linear-gradient(
     transparent 81%,
-    rgba(51, 134, 213, 0.3) 81%
+    rgba(51,134,213,.3) 81%
   );
 }
 
@@ -584,15 +622,14 @@ header.nav .wrap,
   margin: 12px 0 20px;
   color: var(--brand-blue);
   font-family: var(--font-hand);
-  font-size: clamp(1.5rem, 3vw, 2rem);
-  line-height: 1.25;
+  font-size: clamp(1.5rem,3vw,2rem);
 }
 
 .chartcard {
   min-width: 0;
   padding: 12px;
   overflow: hidden;
-  border: 1px solid var(--brand-border);
+  border: 1px solid var(--border);
   border-radius: var(--radius-lg);
   background: #ffffff;
   box-shadow: var(--shadow-md);
@@ -603,19 +640,17 @@ header.nav .wrap,
   height: auto;
 }
 
-/* Keep the existing illustrative SVG legible */
 .chartcard text {
   fill: #1d62ac;
 }
 
-.chartcard rect {
-  stroke: #4b5f78;
-}
 
-/* ---------- 7. Sections ---------- */
+/* ==========================================================
+   7. GENERAL SECTIONS
+   ========================================================== */
 
 .section {
-  padding: clamp(56px, 8vw, 88px) 0;
+  padding: clamp(56px,8vw,88px) 0;
   background: var(--bg);
 }
 
@@ -631,49 +666,52 @@ header.nav .wrap,
   max-width: 760px;
 }
 
-/* ---------- 8. Cards and grids ---------- */
 
-.grid {
+/* ==========================================================
+   8. GENERAL CARDS AND GRIDS
+   ========================================================== */
+
+.grid,
+.two,
+.pillars,
+.founders {
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 20px;
+  grid-template-columns: repeat(2,minmax(0,1fr));
+  gap: 22px;
   margin-top: 28px;
 }
 
 .card {
   display: block;
   min-width: 0;
-  padding: clamp(22px, 3vw, 30px);
-  border: 1px solid var(--brand-border);
+  padding: clamp(22px,3vw,30px);
+
+  border: 1px solid var(--border);
   border-radius: 16px;
   background: var(--surface);
   color: var(--text);
   text-decoration: none;
-  transition:
-    transform var(--transition),
+
+  transition: transform var(--transition),
     border-color var(--transition),
-    background var(--transition),
     box-shadow var(--transition);
 }
 
 .card h3 {
   margin: 0 0 10px;
   color: var(--text);
-  font-size: 1.22rem;
-  line-height: 1.35;
+  font-size: 19px;
 }
 
 .card p {
   margin: 0;
   color: var(--text-secondary);
-  font-size: 0.96rem;
-  line-height: 1.7;
+  font-size: 15px;
 }
 
 a.card:hover {
   transform: translateY(-3px);
   border-color: #8db6e8;
-  background: var(--surface);
   box-shadow: var(--shadow-md);
   color: var(--text);
 }
@@ -683,23 +721,15 @@ a.card:hover {
   background: var(--bg-soft);
 }
 
-/* General-purpose responsive card grids */
-.two,
-.pillars,
-.resgrid,
-.founders {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 22px;
-  margin-top: 28px;
-}
 
-/* ---------- 9. Two-column content ---------- */
+/* ==========================================================
+   9. TWO-COLUMN CONTENT
+   ========================================================== */
 
 .twocol,
 .split {
   display: grid;
-  grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr);
+  grid-template-columns: minmax(0,1.4fr) minmax(0,1fr);
   align-items: start;
   gap: 44px;
 }
@@ -708,16 +738,10 @@ a.card:hover {
   position: sticky;
   top: 100px;
   padding: 26px;
-  border: 1px solid var(--brand-border);
+  border: 1px solid var(--border);
   border-radius: var(--radius-lg);
   background: var(--surface);
   box-shadow: var(--shadow-sm);
-}
-
-.side h3 {
-  display: flex;
-  align-items: center;
-  gap: 10px;
 }
 
 .side dl {
@@ -738,7 +762,10 @@ a.card:hover {
   width: 100%;
 }
 
-/* ---------- 10. Steps and checklists ---------- */
+
+/* ==========================================================
+   10. STEPS AND CHECKLISTS
+   ========================================================== */
 
 .steps {
   display: grid;
@@ -809,11 +836,10 @@ a.card:hover {
   margin-top: 42px;
 }
 
-.area h3 {
-  font-size: 1.5rem;
-}
 
-/* ---------- 11. Dark feature sections ---------- */
+/* ==========================================================
+   11. DARK FEATURE SECTIONS
+   ========================================================== */
 
 .dark {
   background: #0f2440;
@@ -832,27 +858,23 @@ a.card:hover {
   color: #c9dcf2;
 }
 
-.pillars h3 {
-  color: var(--brand-blue);
-}
-
 .dark .pillars h3 {
   color: #8dc2ff;
 }
 
 .path {
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-template-columns: repeat(3,minmax(0,1fr));
   margin-top: 28px;
   overflow: hidden;
-  border: 1px solid var(--brand-border);
+  border: 1px solid var(--border);
   border-radius: var(--radius-lg);
   background: var(--surface);
 }
 
 .path > div {
   padding: 24px;
-  border-right: 1px solid var(--brand-border);
+  border-right: 1px solid var(--border);
 }
 
 .path > div:last-child {
@@ -863,11 +885,10 @@ a.card:hover {
   color: var(--brand-blue);
 }
 
-.path p {
-  margin: 0;
-}
 
-/* ---------- 12. Logos and image displays ---------- */
+/* ==========================================================
+   12. LOGOS AND FOUNDER IMAGES
+   ========================================================== */
 
 .logo-box {
   display: flex;
@@ -896,18 +917,8 @@ a.card:hover {
 
 .logo-box.light img {
   max-height: 66px;
-  background: #ffffff;
-  object-fit: contain;
 }
 
-.gwwc-logo {
-  width: auto;
-  max-width: 100%;
-  max-height: 56px;
-  margin-bottom: 16px;
-}
-
-/* Founder cards */
 .founder {
   text-align: center;
 }
@@ -921,15 +932,16 @@ a.card:hover {
   border-radius: 50%;
 }
 
-.founder b {
-  font-family: var(--font-heading);
-  font-size: 1.15rem;
-}
 
-/* ---------- 13. Resources ---------- */
+/* ==========================================================
+   13. RESOURCE CARDS
+   ========================================================== */
 
 .resgrid {
-  grid-template-columns: repeat(3, minmax(0, 1fr));
+  display: grid;
+  grid-template-columns: repeat(3,minmax(0,1fr));
+  gap: 22px;
+  margin-top: 28px;
 }
 
 .res {
@@ -937,13 +949,14 @@ a.card:hover {
   min-width: 0;
   flex-direction: column;
   overflow: hidden;
-  border: 1px solid var(--brand-border);
+
+  border: 1px solid var(--border);
   border-radius: var(--radius-md);
   background: var(--surface);
   color: var(--text);
   text-decoration: none;
-  transition:
-    transform var(--transition),
+
+  transition: transform var(--transition),
     border-color var(--transition),
     box-shadow var(--transition);
 }
@@ -958,7 +971,7 @@ a.card:hover {
   position: relative;
   aspect-ratio: 3 / 2;
   overflow: hidden;
-  border-bottom: 1px solid var(--brand-border);
+  border-bottom: 1px solid var(--border);
   background: var(--bg-soft);
 }
 
@@ -985,20 +998,16 @@ a.card:hover {
 
 .resorg {
   color: var(--brand-blue);
-  font-size: 0.76rem;
+  font-size: 12px;
   font-weight: 700;
-  letter-spacing: 0.07em;
+  letter-spacing: .07em;
   text-transform: uppercase;
 }
 
 .res h3 {
   margin: 0;
   color: var(--text);
-  font-size: 1.12rem;
-}
-
-.res p {
-  margin: 0;
+  font-size: 18px;
 }
 
 .res .more {
@@ -1008,16 +1017,19 @@ a.card:hover {
   font-weight: 600;
 }
 
-/* ---------- 14. FAQs and jobs ---------- */
+
+/* ==========================================================
+   14. FAQ AND JOB COMPONENTS
+   ========================================================== */
 
 details {
   padding: 16px 0;
-  border-bottom: 1px solid var(--brand-border);
+  border-bottom: 1px solid var(--border);
 }
 
 summary {
   color: var(--text);
-  font-size: 1.02rem;
+  font-size: 16px;
   font-weight: 600;
   cursor: pointer;
 }
@@ -1038,23 +1050,26 @@ details p {
   flex-wrap: wrap;
   gap: 20px;
   padding: 22px;
-  border: 1px solid var(--brand-border);
+  border: 1px solid var(--border);
   border-radius: var(--radius-md);
   background: var(--surface);
 }
 
-/* ---------- 15. Footer ---------- */
+
+/* ==========================================================
+   15. FOOTER
+   ========================================================== */
 
 footer {
   padding: 54px 0 26px;
   background: var(--footer-bg);
-  color: var(--footer-text);
+  color: #eaf3fc;
 }
 
 footer h3 {
   color: #8dc2ff;
   font-family: var(--font-body);
-  font-size: 1rem;
+  font-size: 16px;
   letter-spacing: 0;
 }
 
@@ -1091,38 +1106,40 @@ footer li {
 footer .small {
   margin-top: 34px;
   padding-top: 20px;
-  border-top: 1px solid rgba(255, 255, 255, 0.16);
+  border-top: 1px solid rgba(255,255,255,.16);
   color: #c9dcf2;
-  font-size: 0.85rem;
+  font-size: 13px;
 }
 
-/* ---------- 16. Dark-mode toggle ---------- */
+
+/* ==========================================================
+   16. DARK MODE TOGGLE
+   ========================================================== */
 
 .theme-toggle {
   position: fixed;
   right: 20px;
   bottom: 20px;
   z-index: 2000;
+
   display: inline-flex;
   align-items: center;
   justify-content: center;
   gap: 9px;
+
   min-height: 46px;
   padding: 10px 15px;
-  border: 1px solid var(--brand-border);
+
+  border: 1px solid var(--border);
   border-radius: var(--radius-pill);
   background: var(--surface);
   color: var(--text);
   box-shadow: var(--shadow-md);
+
   font-family: var(--font-body);
-  font-size: 0.86rem;
+  font-size: 13px;
   font-weight: 600;
-  line-height: 1.2;
   cursor: pointer;
-  transition:
-    transform var(--transition),
-    background var(--transition),
-    border-color var(--transition);
 }
 
 .theme-toggle:hover {
@@ -1130,16 +1147,714 @@ footer .small {
   border-color: var(--brand-blue);
 }
 
-.theme-toggle:active {
-  transform: translateY(0);
+
+/* ==========================================================
+   17. FELLOWSHIP PAGE
+   All fellowship classes are scoped to .fellowship-page
+   ========================================================== */
+
+.fellowship-page {
+  --f-blue: #1d62ac;
+  --f-bright: #3386d5;
+  --f-navy: #0f2440;
+
+  --f-bg: #ffffff;
+  --f-soft: #f5f8fc;
+  --f-card: #ffffff;
+
+  --f-text: #182b43;
+  --f-muted: #68788c;
+  --f-border: #e4eaf1;
+
+  --f-radius: 16px;
+  --f-shadow: 0 12px 35px rgba(15,36,64,.07);
+
+  background: var(--f-bg);
+  color: var(--f-text);
+  font-family: var(--font-body);
+  line-height: 1.7;
 }
 
-.theme-toggle-icon {
-  font-size: 1.1rem;
-  line-height: 1;
+.fellowship-page *,
+.fellowship-page *::before,
+.fellowship-page *::after {
+  box-sizing: border-box;
 }
 
-/* ---------- 17. Dark mode component refinements ---------- */
+.fellowship-page img {
+  max-width: 100%;
+}
+
+.f-container {
+  width: min(1120px,calc(100% - 48px));
+  margin-inline: auto;
+}
+
+.fellowship-page h1,
+.fellowship-page h2,
+.fellowship-page h3 {
+  color: var(--f-text);
+}
+
+.fellowship-page h1,
+.fellowship-page h2 {
+  font-family: var(--font-heading);
+  font-weight: 700;
+}
+
+.f-eyebrow {
+  display: inline-block;
+  margin-bottom: 15px;
+  color: var(--f-blue);
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 1.6px;
+  text-transform: uppercase;
+}
+
+
+/* Fellowship buttons */
+
+.f-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+
+  min-height: 49px;
+  padding: 13px 23px;
+
+  border: 1px solid transparent;
+  border-radius: 10px;
+
+  font-family: var(--font-body);
+  font-size: 14px;
+  font-weight: 700;
+  line-height: 1.4;
+  text-align: center;
+  text-decoration: none;
+
+  transition: .2s ease;
+  cursor: pointer;
+}
+
+.f-button:hover {
+  transform: translateY(-2px);
+}
+
+.f-button-primary {
+  background: var(--f-blue);
+  color: #ffffff;
+  box-shadow: 0 5px 15px rgba(29,98,172,.16);
+}
+
+.f-button-primary:hover {
+  background: #164e8d;
+  color: #ffffff;
+}
+
+.f-button-secondary {
+  border-color: var(--f-border);
+  background: transparent;
+  color: var(--f-blue);
+}
+
+.f-button-secondary:hover {
+  border-color: var(--f-blue);
+  background: rgba(51,134,213,.08);
+}
+
+.f-button-white {
+  background: #ffffff;
+  color: var(--f-navy);
+}
+
+.f-button-white:hover {
+  background: #eaf3fc;
+  color: var(--f-navy);
+}
+
+.f-button-full {
+  width: 100%;
+}
+
+
+/* Fellowship hero */
+
+.f-hero {
+  padding: 65px 0 85px;
+  overflow: hidden;
+}
+
+.f-hero-grid {
+  display: grid;
+  grid-template-columns: minmax(0,1.08fr) minmax(0,.92fr);
+  align-items: center;
+  gap: 55px;
+}
+
+.f-status {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+
+  padding: 9px 15px;
+  margin-bottom: 23px;
+
+  border-radius: 40px;
+  background: #eaf3fb;
+  color: var(--f-blue);
+
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.f-status-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #36a477;
+  box-shadow: 0 0 0 4px rgba(54,164,119,.10);
+}
+
+.f-hero h1 {
+  max-width: 650px;
+  margin: 0 0 23px;
+  font-size: clamp(39px,5vw,60px);
+  line-height: 1.12;
+  letter-spacing: -1.8px;
+}
+
+.f-hero h1 span {
+  display: block;
+  color: var(--f-blue);
+}
+
+.f-hero-description {
+  max-width: 590px;
+  margin-bottom: 27px;
+  color: var(--f-muted);
+  font-size: 16px;
+  line-height: 2;
+}
+
+.f-hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.f-hero-note {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 13px;
+  color: var(--f-muted);
+  font-size: 12px;
+}
+
+/* Image correction:
+   No fixed height, no forced cropping, no distortion. */
+
+.f-hero-visual {
+  min-width: 0;
+  width: 100%;
+}
+
+.f-hero-image {
+  display: block;
+  width: 100%;
+  max-width: 100%;
+  height: auto;
+  object-fit: contain;
+  object-position: center;
+
+  border-radius: 22px;
+  box-shadow: 0 18px 50px rgba(15,36,64,.10);
+}
+
+.f-image-caption {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  margin-top: 15px;
+  color: var(--f-muted);
+  font-size: 12px;
+}
+
+
+/* Fellowship headings */
+
+.f-section-heading {
+  max-width: 700px;
+  margin: 0 auto 42px;
+  text-align: center;
+}
+
+.f-section-heading h2 {
+  margin: 0 0 15px;
+  font-size: clamp(29px,4vw,39px);
+  line-height: 1.25;
+}
+
+.f-section-heading h2 span {
+  display: block;
+  color: var(--f-blue);
+}
+
+.f-section-heading > p {
+  max-width: 620px;
+  margin: 0 auto;
+  color: var(--f-muted);
+  font-size: 15px;
+  line-height: 1.85;
+}
+
+
+/* Fellowship features */
+
+.f-features {
+  padding: 85px 0;
+  background: var(--f-soft);
+}
+
+.f-feature-grid {
+  display: grid;
+  grid-template-columns: repeat(4,minmax(0,1fr));
+  gap: 18px;
+}
+
+.f-feature-card {
+  min-width: 0;
+  padding: 26px 23px;
+
+  border: 1px solid var(--f-border);
+  border-radius: var(--f-radius);
+  background: var(--f-card);
+
+  transition: .2s ease;
+}
+
+.f-feature-card:hover {
+  transform: translateY(-5px);
+  border-color: rgba(51,134,213,.4);
+  box-shadow: var(--f-shadow);
+}
+
+.f-feature-icon {
+  display: grid;
+  place-items: center;
+  width: 49px;
+  height: 49px;
+  margin-bottom: 21px;
+  border-radius: 13px;
+  background: rgba(51,134,213,.11);
+  color: var(--f-blue);
+}
+
+.f-feature-icon svg {
+  width: 24px;
+  height: 24px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.f-feature-card h3 {
+  margin: 0 0 10px;
+  font-size: 16px;
+  font-weight: 700;
+  line-height: 1.4;
+}
+
+.f-feature-card p {
+  margin: 0;
+  color: var(--f-muted);
+  font-size: 13px;
+  line-height: 1.8;
+}
+
+
+/* Fellowship about section */
+
+.f-about {
+  padding: 90px 0;
+}
+
+.f-about-grid {
+  display: grid;
+  grid-template-columns: minmax(0,1.35fr) minmax(300px,.8fr);
+  align-items: start;
+  gap: 65px;
+}
+
+.f-about-content h2 {
+  max-width: 620px;
+  margin: 0 0 25px;
+  font-size: clamp(30px,4vw,39px);
+  line-height: 1.25;
+}
+
+.f-about-content h2 span {
+  display: block;
+  color: var(--f-blue);
+}
+
+.f-about-content > p {
+  max-width: 670px;
+  margin-bottom: 17px;
+  color: var(--f-muted);
+  font-size: 15px;
+  line-height: 1.95;
+}
+
+
+/* Learning steps */
+
+.f-learning-list {
+  margin-top: 45px;
+}
+
+.f-learning-list h3 {
+  margin: 0 0 23px;
+  font-family: var(--font-heading);
+  font-size: 25px;
+}
+
+.f-learning-list ol {
+  display: grid;
+  gap: 21px;
+  padding: 0;
+  margin: 0;
+  list-style: none;
+}
+
+.f-learning-list li {
+  display: flex;
+  align-items: flex-start;
+  gap: 16px;
+}
+
+.f-step-number {
+  display: grid;
+  flex: 0 0 39px;
+  place-items: center;
+  width: 39px;
+  height: 39px;
+  border-radius: 11px;
+  background: rgba(51,134,213,.11);
+  color: var(--f-blue);
+  font-size: 12px;
+  font-weight: 800;
+}
+
+.f-learning-list li strong {
+  display: block;
+  margin-bottom: 4px;
+  font-size: 14px;
+}
+
+.f-learning-list li p {
+  margin: 0;
+  color: var(--f-muted);
+  font-size: 13px;
+  line-height: 1.7;
+}
+
+
+/* Programme details */
+
+.f-details-card {
+  padding: 30px;
+  border: 1px solid var(--f-border);
+  border-radius: 22px;
+  background: var(--f-card);
+  box-shadow: var(--f-shadow);
+}
+
+.f-details-header {
+  padding-bottom: 21px;
+  border-bottom: 1px solid var(--f-border);
+}
+
+.f-details-tag {
+  display: inline-block;
+  padding: 6px 10px;
+  margin-bottom: 12px;
+  border-radius: 6px;
+  background: rgba(51,134,213,.11);
+  color: var(--f-blue);
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 1px;
+}
+
+.f-details-header h3 {
+  margin: 0 0 7px;
+  font-family: var(--font-heading);
+  font-size: 25px;
+}
+
+.f-details-header p {
+  margin: 0;
+  color: var(--f-muted);
+  font-size: 13px;
+}
+
+.f-details-card dl {
+  margin: 8px 0 24px;
+}
+
+.f-details-card dl > div {
+  padding: 13px 0;
+  border-bottom: 1px solid var(--f-border);
+}
+
+.f-details-card dl > div:last-child {
+  border-bottom: none;
+}
+
+.f-details-card dt {
+  margin-bottom: 3px;
+  color: var(--f-muted);
+  font-size: 11px;
+  font-weight: 700;
+}
+
+.f-details-card dd {
+  margin: 0;
+  color: var(--f-text);
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 1.6;
+}
+
+
+/* Fellowship application */
+
+.f-application {
+  padding: 20px 0 85px;
+}
+
+.f-application-card {
+  display: grid;
+  grid-template-columns: minmax(0,1fr) auto;
+  align-items: center;
+  gap: 45px;
+
+  padding: 45px;
+  border-radius: 22px;
+  background: var(--f-navy);
+  color: #ffffff;
+}
+
+.f-application-content {
+  max-width: 650px;
+}
+
+.f-application-eyebrow {
+  display: inline-block;
+  margin-bottom: 13px;
+  color: #91c7ff;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 1.4px;
+}
+
+.f-application-card h2 {
+  margin: 0 0 14px;
+  color: #ffffff;
+  font-family: var(--font-heading);
+  font-size: clamp(28px,4vw,36px);
+  line-height: 1.25;
+}
+
+.f-application-card p {
+  margin: 0;
+  color: rgba(255,255,255,.79);
+  font-size: 14px;
+  line-height: 1.9;
+}
+
+.f-progress {
+  max-width: 350px;
+  margin-top: 28px;
+}
+
+.f-progress-label {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 10px;
+  color: #ffffff;
+  font-size: 12px;
+}
+
+.f-progress-label span {
+  color: rgba(255,255,255,.7);
+}
+
+.f-progress-track {
+  height: 6px;
+  overflow: hidden;
+  border-radius: 20px;
+  background: rgba(255,255,255,.18);
+}
+
+.f-progress-track span {
+  display: block;
+  width: 33.333%;
+  height: 100%;
+  border-radius: inherit;
+  background: #78baff;
+}
+
+.f-application-action {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 13px;
+}
+
+.f-application-action .f-button {
+  min-width: 210px;
+}
+
+.f-application-action > span {
+  color: rgba(255,255,255,.65);
+  font-size: 11px;
+  text-align: center;
+}
+
+
+/* Fellowship resources */
+
+.f-resources {
+  padding: 85px 0;
+  background: var(--f-soft);
+}
+
+.f-resource-grid {
+  display: grid;
+  grid-template-columns: repeat(3,minmax(0,1fr));
+  gap: 22px;
+}
+
+.f-resource-card {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  overflow: hidden;
+
+  border: 1px solid var(--f-border);
+  border-radius: var(--f-radius);
+  background: var(--f-card);
+  color: inherit;
+  text-decoration: none;
+
+  transition: .2s ease;
+}
+
+.f-resource-card:hover {
+  transform: translateY(-4px);
+  box-shadow: var(--f-shadow);
+}
+
+.f-resource-image {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  width: 100%;
+  height: 195px;
+  overflow: hidden;
+  background: #edf3f9;
+}
+
+.f-resource-image img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  transition: transform .35s ease;
+}
+
+.f-resource-card:hover .f-resource-image img {
+  transform: scale(1.035);
+}
+
+.f-resource-image.f-resource-contain {
+  background: #fef8f3;
+}
+
+.f-resource-image.f-resource-contain img {
+  object-fit: contain;
+}
+
+.f-resource-body {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  align-items: flex-start;
+  padding: 21px;
+}
+
+.f-resource-body > span:first-child {
+  margin-bottom: 9px;
+  color: var(--f-blue);
+  font-size: 11px;
+  font-weight: 800;
+}
+
+.f-resource-body h3 {
+  margin: 0 0 20px;
+  font-size: 15px;
+  font-weight: 700;
+  line-height: 1.6;
+}
+
+.f-resource-link {
+  margin-top: auto;
+  color: var(--f-blue);
+  font-size: 12px;
+  font-weight: 700;
+}
+
+
+/* Fellowship final CTA */
+
+.f-final-cta {
+  padding: 90px 0;
+  text-align: center;
+}
+
+.f-final-cta .f-eyebrow {
+  margin-bottom: 17px;
+}
+
+.f-final-cta h2 {
+  max-width: 720px;
+  margin: 0 auto 17px;
+  font-size: clamp(32px,4.5vw,45px);
+  line-height: 1.2;
+}
+
+.f-final-cta p {
+  max-width: 570px;
+  margin: 0 auto 27px;
+  color: var(--f-muted);
+  font-size: 15px;
+  line-height: 1.85;
+}
+
+
+/* ==========================================================
+   18. DARK MODE — ALL COMPONENTS
+   ========================================================== */
 
 html[data-theme="dark"] .hero {
   background:
@@ -1158,35 +1873,17 @@ html[data-theme="dark"] .chartcard {
   background: #ffffff;
 }
 
-/* The illustrative graphic has its own light canvas */
 html[data-theme="dark"] .chartcard text {
   fill: #1d62ac;
 }
 
-html[data-theme="dark"] .chartcard p {
-  color: #4b5f78;
-}
-
-html[data-theme="dark"] .card.soon {
-  background: var(--bg-soft);
-}
-
-html[data-theme="dark"] .logo img {
-  border-color: #e0eaf5;
-  background: #ffffff;
-}
-
+html[data-theme="dark"] .logo img,
 html[data-theme="dark"] .logo-box.light {
-  border-color: #e1eaf4;
-  background: #ffffff;
-}
-
-html[data-theme="dark"] .logo-box.light img {
   background: #ffffff;
 }
 
 html[data-theme="dark"] .drop {
-  border-color: var(--brand-border);
+  border-color: var(--border);
   background: var(--surface);
 }
 
@@ -1200,7 +1897,7 @@ html[data-theme="dark"] .drop a:hover {
 }
 
 html[data-theme="dark"] .btn.ghost {
-  border-color: var(--brand-border);
+  border-color: var(--border);
   background: var(--surface);
   color: var(--text);
 }
@@ -1211,12 +1908,69 @@ html[data-theme="dark"] .btn.ghost:hover {
   color: var(--brand-blue);
 }
 
-/* ---------- 18. Tablet layout ---------- */
+html[data-theme="dark"] .fellowship-page {
+  --f-bg: #101b2a;
+  --f-soft: #142235;
+  --f-card: #192a3e;
+  --f-text: #edf3fa;
+  --f-muted: #a9b8c9;
+  --f-border: #2a3c51;
+
+  background: var(--f-bg);
+  color: var(--f-text);
+}
+
+html[data-theme="dark"] .fellowship-page h1,
+html[data-theme="dark"] .fellowship-page h2,
+html[data-theme="dark"] .fellowship-page h3 {
+  color: var(--f-text);
+}
+
+html[data-theme="dark"] .f-hero h1 span,
+html[data-theme="dark"] .f-about-content h2 span,
+html[data-theme="dark"] .f-section-heading h2 span {
+  color: #70b5fa;
+}
+
+html[data-theme="dark"] .f-status {
+  background: #1b344e;
+  color: #a8d1ff;
+}
+
+html[data-theme="dark"] .f-feature-icon,
+html[data-theme="dark"] .f-step-number {
+  background: #223e5d;
+  color: #91c8ff;
+}
+
+html[data-theme="dark"] .f-button-secondary {
+  border-color: var(--f-border);
+  color: #a8d1ff;
+}
+
+html[data-theme="dark"] .f-button-secondary:hover {
+  background: #1c334b;
+}
+
+html[data-theme="dark"] .f-details-tag {
+  background: #223e5d;
+  color: #a8d1ff;
+}
+
+html[data-theme="dark"] .f-resource-image {
+  background: #23344a;
+}
+
+html[data-theme="dark"] .f-resource-image.f-resource-contain {
+  background: #fef8f3;
+}
+
+
+/* ==========================================================
+   19. TABLET RESPONSIVENESS
+   ========================================================== */
 
 @media (max-width: 980px) {
-  :root {
-    --nav-height: 64px;
-  }
 
   .burger {
     display: inline-flex;
@@ -1232,12 +1986,14 @@ html[data-theme="dark"] .btn.ghost:hover {
     top: calc(100% + 9px);
     right: 0;
     left: 0;
+
     display: none;
     align-items: stretch;
     flex-direction: column;
     gap: 4px;
+
     padding: 12px;
-    border: 1px solid var(--nav-border);
+    border: 1px solid var(--border);
     border-radius: 14px;
     background: var(--nav-bg);
     box-shadow: var(--shadow-lg);
@@ -1245,6 +2001,10 @@ html[data-theme="dark"] .btn.ghost:hover {
 
   .menu.show {
     display: flex;
+  }
+
+  .menu > li {
+    width: 100%;
   }
 
   .menu > li > a,
@@ -1271,10 +2031,12 @@ html[data-theme="dark"] .btn.ghost:hover {
     max-width: none;
     margin-top: 4px;
     padding: 4px 0 4px 12px;
+
     border: 0;
     border-radius: 0;
     background: transparent;
     box-shadow: none;
+
     opacity: 1;
     visibility: visible;
     pointer-events: auto;
@@ -1294,7 +2056,7 @@ html[data-theme="dark"] .btn.ghost:hover {
   }
 
   .drop a:hover {
-    background: rgba(255, 255, 255, 0.09);
+    background: rgba(255,255,255,.09);
     color: #ffffff;
   }
 
@@ -1319,25 +2081,45 @@ html[data-theme="dark"] .btn.ghost:hover {
     position: static;
   }
 
-  footer .cols {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
+  .resgrid {
+    grid-template-columns: repeat(2,minmax(0,1fr));
   }
 
-  .resgrid {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
+  footer .cols {
+    grid-template-columns: repeat(2,minmax(0,1fr));
+  }
+
+  .f-hero-grid {
+    grid-template-columns: minmax(0,1fr) minmax(0,.9fr);
+    gap: 35px;
+  }
+
+  .f-hero h1 {
+    font-size: clamp(37px,5vw,48px);
+  }
+
+  .f-feature-grid {
+    grid-template-columns: repeat(2,minmax(0,1fr));
+  }
+
+  .f-about-grid {
+    gap: 35px;
+  }
+
+  .f-resource-grid {
+    grid-template-columns: repeat(2,minmax(0,1fr));
   }
 }
 
-/* ---------- 19. Mobile layout ---------- */
 
-@media (max-width: 600px) {
-  body {
-    font-size: 16px;
-    line-height: 1.7;
-  }
+/* ==========================================================
+   20. MOBILE RESPONSIVENESS
+   ========================================================== */
+
+@media (max-width: 720px) {
 
   .wrap {
-    width: calc(100% - 32px);
+    width: calc(100% - 36px);
   }
 
   header.nav {
@@ -1349,16 +2131,9 @@ html[data-theme="dark"] .btn.ghost:hover {
     border-radius: 13px;
   }
 
-  .logo {
-    gap: 8px;
-    font-size: 0.96rem;
-  }
-
   .logo img {
     width: 40px;
     height: 40px;
-    padding: 3px;
-    border-radius: 8px;
   }
 
   .hero {
@@ -1366,7 +2141,7 @@ html[data-theme="dark"] .btn.ghost:hover {
   }
 
   .hero h1 {
-    font-size: clamp(2.55rem, 10.5vw, 3.6rem);
+    font-size: clamp(2.55rem,10.5vw,3.6rem);
   }
 
   .hero .actions {
@@ -1385,22 +2160,21 @@ html[data-theme="dark"] .btn.ghost:hover {
   .two,
   .pillars,
   .path,
-  .resgrid,
   .founders {
     grid-template-columns: 1fr;
   }
 
-  .card {
-    padding: 22px;
-  }
-
   .path > div {
     border-right: 0;
-    border-bottom: 1px solid var(--brand-border);
+    border-bottom: 1px solid var(--border);
   }
 
   .path > div:last-child {
     border-bottom: 0;
+  }
+
+  .resgrid {
+    grid-template-columns: 1fr;
   }
 
   footer {
@@ -1418,17 +2192,162 @@ html[data-theme="dark"] .btn.ghost:hover {
     min-height: 44px;
     padding: 10px 13px;
   }
+
+  /* Fellowship mobile */
+
+  .f-container {
+    width: calc(100% - 36px);
+  }
+
+  .f-hero {
+    padding: 45px 0 60px;
+  }
+
+  .f-hero-grid {
+    grid-template-columns: 1fr;
+    gap: 35px;
+  }
+
+  .f-hero h1 {
+    font-size: clamp(37px,9vw,48px);
+    letter-spacing: -1.2px;
+  }
+
+  .f-hero-description {
+    font-size: 14px;
+    line-height: 1.85;
+  }
+
+  .f-hero-image {
+    width: 100%;
+    height: auto;
+  }
+
+  .f-hero-actions {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .f-hero-actions .f-button {
+    width: 100%;
+  }
+
+  .f-features,
+  .f-resources {
+    padding: 65px 0;
+  }
+
+  .f-section-heading {
+    margin-bottom: 30px;
+  }
+
+  .f-feature-grid {
+    gap: 13px;
+  }
+
+  .f-feature-card {
+    padding: 21px 17px;
+  }
+
+  .f-about {
+    padding: 65px 0;
+  }
+
+  .f-about-grid {
+    grid-template-columns: 1fr;
+    gap: 35px;
+  }
+
+  .f-details-card {
+    padding: 25px;
+  }
+
+  .f-application {
+    padding-bottom: 65px;
+  }
+
+  .f-application-card {
+    grid-template-columns: 1fr;
+    gap: 28px;
+    padding: 30px 24px;
+  }
+
+  .f-application-action {
+    align-items: stretch;
+  }
+
+  .f-application-action .f-button {
+    width: 100%;
+  }
+
+  .f-resource-grid {
+    grid-template-columns: 1fr;
+    gap: 17px;
+  }
+
+  .f-resource-image {
+    height: 220px;
+  }
+
+  .f-final-cta {
+    padding: 65px 0;
+  }
 }
 
-/* ---------- 20. Reduced motion ---------- */
+
+/* ==========================================================
+   21. SMALL MOBILE
+   ========================================================== */
+
+@media (max-width: 420px) {
+
+  .wrap,
+  .f-container {
+    width: calc(100% - 30px);
+  }
+
+  .hero h1 {
+    font-size: 38px;
+  }
+
+  .f-status {
+    font-size: 11px;
+  }
+
+  .f-hero h1 {
+    font-size: 36px;
+  }
+
+  .f-hero-note {
+    font-size: 11px;
+  }
+
+  .f-feature-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .f-feature-card {
+    padding: 23px;
+  }
+
+  .f-application-card {
+    padding: 26px 20px;
+  }
+}
+
+
+/* ==========================================================
+   22. ACCESSIBILITY AND REDUCED MOTION
+   ========================================================== */
 
 @media (prefers-reduced-motion: reduce) {
+
   *,
   *::before,
   *::after {
     scroll-behavior: auto !important;
-    transition-duration: 0.01ms !important;
-    animation-duration: 0.01ms !important;
+    transition-duration: .01ms !important;
+    animation-duration: .01ms !important;
     animation-iteration-count: 1 !important;
   }
 }
